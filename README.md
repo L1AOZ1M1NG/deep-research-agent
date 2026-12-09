@@ -10,7 +10,7 @@
 
 计划实现以下功能：
 
-- [ ] LLM API 调用与流式输出
+- [1] LLM API 调用与流式输出
 - [ ] Tool Calling 工具调用
 - [ ] 原生 ReAct Agent Loop
 - [ ] 网络信息检索
