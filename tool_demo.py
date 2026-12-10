@@ -57,6 +57,7 @@ TOOL_REGISTRY={
 
 
 #tools是提供给LLM的说明书
+#里面的内容parameters可以通过jsonschema来写
 tools = [
     {
         "type": "function",
@@ -142,9 +143,3 @@ print(
     "Assistant:",
     response.choices[0].message.content
 )
-
-
-
-
-
-
