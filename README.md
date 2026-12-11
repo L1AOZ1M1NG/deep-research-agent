@@ -53,20 +53,56 @@ uv run main.py
 
 ```text
 deep-research-agent/
-├── .gitignore
-├── .python-version
+├── core/
+│   └── __init__.py
+├── tools/
+│   ├── __init__.py
+│   ├── registry.py
+│   ├── web_search.py
+│   ├── read_local_doc.py
+│   └── calculator.py
+├── tests/
+│   ├── test_web_search.py
+│   ├── test_read_local_doc.py
+│   └── test_calculator.py
+├── demos/
+│   ├── ast_demo.py
+│   ├── pydantic_demo.py
+│   ├── function_calling_demo.py
+│   ├── tool_registry_demo.py
+│   ├── tool_pydantic_demo.py
+│   └── my_calculator_tool.py
+├── main.py
+├── .env.example
 ├── AGENTS.md
 ├── README.md
-├── main.py
 ├── pyproject.toml
 └── uv.lock
 ```
 
+| 目录 | 职责 |
+| --- | --- |
+| `core/` | 预留给 Agent 核心逻辑，例如 ReAct 循环。 |
+| `tools/` | 存放可由 Agent 导入和调用的正式工具与工具注册表。 |
+| `tests/` | 存放 pytest 自动化测试，用断言验证行为，用 Mock 隔离外部 API。 |
+| `demos/` | 存放可单独运行的学习示例，便于观察 AST、参数校验、函数调用和工具注册。 |
+
+从仓库根目录使用 `uv run -m 模块名` 运行学习示例。模块名用 `.` 分隔目录和文件名，省略 `.py` 扩展名。例如，`demos/tool_registry_demo.py` 的模块名是 `demos.tool_registry_demo`。从仓库根目录按模块运行时，该示例可以导入同级的 `tools` 包。
+
+```bash
+uv run -m demos.ast_demo
+uv run -m demos.pydantic_demo
+uv run -m demos.function_calling_demo
+uv run -m demos.tool_registry_demo
+uv run -m demos.tool_pydantic_demo
+uv run -m demos.my_calculator_tool
+```
+
+`function_calling_demo.py` 和 `tool_pydantic_demo.py` 会访问 DeepSeek API，需要在本地 `.env` 中配置 `DEEPSEEK_API_KEY`。
+
 ## Testing
 
-项目计划使用 pytest 进行单元测试。
-
-测试目录及测试用例将在后续开发中建立。
+测试文件已按工具建好，待补充测试用例后可运行：
 
 ```bash
 uv run pytest

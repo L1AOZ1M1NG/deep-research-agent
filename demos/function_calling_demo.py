@@ -23,6 +23,8 @@ import os
 from dotenv import load_dotenv 
 from openai import OpenAI
 import json
+from pydantic import Field,BaseModel
+
 
 load_dotenv(override=True)
 
@@ -49,12 +51,26 @@ messages = [
 def multiply(a:int,b:int):
     return a*b 
 
+
+class MultiplyArgs(BaseModel):
+    a:int=Field(
+        description= "第一个整数",
+        ge=1
+    )
+    b:int=Field(
+        description="第一个整数",
+        le=500
+    )
+
+
+
+
+
+
 #供python程序调用的 管理有哪些工具、如何找到工具
 TOOL_REGISTRY={
     "multiply":multiply
     }
-
-
 
 #tools是提供给LLM的说明书
 #里面的内容parameters可以通过jsonschema来写
@@ -64,20 +80,7 @@ tools = [
         "function": {
             "name": "multiply",
             "description": "计算两个整数的乘积",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "a": {
-                        "type": "integer",
-                        "description": "第一个整数"
-                    },
-                    "b": {
-                        "type": "integer",
-                        "description": "第二个整数"
-                    }
-                },
-                "required": ["a", "b"]
-            }
+            "parameters": MultiplyArgs.model_json_schema()
         }
     }
 ]
