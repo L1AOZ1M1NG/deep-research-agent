@@ -1,0 +1,21 @@
+1.uv 就是一个虚拟环境 每个项目所需要的包的版本是不一样的
+    可以做包的版本隔离
+
+2.常见命令
+
+uv init 初始化
+
+uv add requests 添加依赖
+
+uv remove requests 删除以来
+
+uv run main.py
+
+uv tree 命令 查看依赖树
+
+uv sync 同步环境依赖
+
+uv.lock 文件 持久化保存的依赖记录 用于项目复制
+
+pyproject.toml 文件 展示项目依赖 版本大于多少多少
+

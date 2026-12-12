@@ -1,0 +1,105 @@
+1.workflow 和 agent的区别
+
+前者是 工具和LLM被代码规定规定的固定路径
+
+后者是 LLM动态地调用工具和时刻主导整个过程
+
+2.啥时候用
+agent的使用带来延迟和成本
+
+workflow是可观测的
+
+agent适合大量需要模型驱动的任务和灵活性
+
+通常而言优化单个带智能检索和上下文的agent就够
+
+3.framework
+建议最好别用
+抽象层难debug以及简单问题恶意复杂化
+
+从简单的API调用起手
+
+4.augmented LLM 
+LLM 拥有 retrival  tools memory
+retrival 检索和排序查询
+
+tool 外部工具MCP
+
+memory 历史记录
+
+
+5.五种workflow
+
+1.prompt chaining
+复杂的任务分成连续的步骤
+把LLM CALL分成好几次
+在中间的任何次都可以设置一个gate
+检查是否符合要求
+
+啥时候用
+任务能很好分成一个确定的子任务
+例子：给文档写个大纲 确定大纲符合标准
+再生成文档
+
+2.Routing
+
+按需求分类 （这个分类是写死的）
+不同类型不同处理流程
+
+例子： 
+就一个售后服务 可以把售后定义为常规问题
+退款问题 技术问题 和人工服务 确定好了问题，再导向
+对应的流程，工具
+
+
+3.parallelization 并行
+section把一个任务拆成不重复的子任务并行 
+voting 把一个任务反复运行多次 去得到一个多样的结果
+aggregate 最后把结果整合
+
+啥时候用
+当一个复杂任务考虑的点很多而且都很重要
+给每个子任务分配一个agent
+
+4.Orchestrator-workers
+一个central agent 拆分问题
+分给下面的workers
+
+这个如何拆分是动态的，是central agent根据input决定的
+
+5.evluator-optimizer
+LLM一个写 LLM一个评估
+形成一个loop自迭代
+
+要有明确的评判标准
+需要迭代且有用
+
+例子 文章翻译和复杂的搜索任务以获得完备信息
+
+6. agents 
+就是会用tools的LLM以及环境feedback in a loop
+
+7.ACI agent  computer interface 
+就是给agent 用的tools 函数 
+要通过文档和测试 确保agent 可以正确使用
+
+下面是事例
+def web_search(query: str, max_results: int = 5):
+    """
+    根据关键词搜索互联网公开资料。
+
+    Args:
+        query: 需要搜索的关键词或问题。
+        max_results: 返回结果数量，范围为 1~10。
+
+    Returns:
+        包含网页标题、URL 和内容摘要的列表。
+        未找到结果时返回空列表。
+    """
+
+
+
+
+
+
+

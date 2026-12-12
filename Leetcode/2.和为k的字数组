@@ -1,0 +1,43 @@
+给你一个整数数组 nums 和一个整数 k ，
+请你统计并返回该数组中和为 k 的子数组的个数 。
+子数组是数组中元素的连续非空序列。
+
+
+ans = 0 
+prefix_sum=0
+prefix_count={0:1}
+
+for num in nums:
+    prefix_sum+=num 
+
+    target = prefix_sum-k 
+
+    if target in prefix_count:
+        ans += prefix_count[target]
+
+    prefix_count[prefix_sum] = (prefix_count.get(prefix_sum,0)+1)
+
+return ans 
+
+
+前缀和 
+
+1 2 3 
+
+1:2
+
+prefix 
+0 1 3 6
+
+
+sum(nums[left:right]) = prefix[right+1] - prefix[left]
+
+则
+k = prefix[right+1] - prefix[left]
+
+prefix[left] = prefix[right+1] - k
+
+因此只要知道在这个prefix[right]之前prefix[left]有几个符合就行
+
+用哈希表 {前缀和：出现次数 ...}
+

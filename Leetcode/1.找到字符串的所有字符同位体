@@ -1,0 +1,35 @@
+给定两个字符串 s 和 p，找到 s 中所有 p 的 异位词 的子串，
+返回这些子串的起始索引。不考虑答案输出的顺序。
+
+s = "cbaebabacd", p = "abc"
+输出: [0,6]
+
+
+from collections import Counter 
+
+dict_p = Counter(p) 
+window = Counter()
+
+left = 0
+ans = [] 
+
+for right in range(len(s)):
+    window[s[right]] +=1
+
+    if right -left +1 > len(p):
+        window[s[left]] -=1 
+
+        if window[s[left]] ==0:
+            del window[s[left]]
+        left +=1 
+
+    if window == dict_p:
+        ans.append(left)
+
+return ans 
+
+
+这里利用了滑动的窗口 左边少了，右边增加，同时中间的信息依旧可以使用
+
+
+

@@ -1,0 +1,22 @@
+1.事件驱动的程序 不靠LLM的理解
+实现自动检查拦截审计
+
+2.前置HOOK
+    用于检查和拦截
+
+3.后置HOOK
+    执行验证和记录日志
+
+4.相关试例 
+Hook 事件	触发时机	应用场景
+SessionStart	会话启动	检查开发环境
+UserPromptSubmit	用户提交提示词	输入检查
+PreToolUse	工具调用前	拦截不合规操作
+PostToolUse	工具调用后	自动检查、记录日志
+PermissionRequest	请求权限时	权限策略检查
+Stop	Agent 准备结束响应时	交付前验证
+SessionEnd	会话结束	清理临时资源
+
+5.可以通过 hooks.json config.toml配置生命周期
+
+6.实例

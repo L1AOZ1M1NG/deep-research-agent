@@ -1,0 +1,27 @@
+1.多agents的好处
+并行执行
+上下文隔离
+独立验证
+
+2.git worktree
+
+GIT BRANCH允许多个版本存在 串型开发 A在开发 B不能动一个一个来
+同目录终端只能处于同个分支
+
+
+GIT WorkTree 允许多个版本同时在开发状态 A在开发 B也能在开发
+             开发完合并
+
+
+共享commit记录
+拥有独立的文件目录 没有文件锁和占用问题
+
+3.实验
+创建worktree
+git worktree add ../worktree-feature feature
+
+查看worktree
+git worktree list
+
+
+
